@@ -28,19 +28,21 @@
   <div id="app">
     <!-- ナビゲーション -->
     <nav class="navbar glass">
-      <div class="logo">
-        <a href="../../index.html">
-          <img src="../../img/coderdojo-logo.png" alt="CoderDojo Urasoe Logo" class="brand-logo">
-        </a>
-      </div>
-      <ul class="nav-links">
-        <li><a href="../../urasoe-digital/">浦添市デジタル人材育成事業</a></li>
-        <li><a href="../../index.html#about">CoderDojoとは</a></li>
-        <li><a href="../../index.html#gallery">どんなことやるの？</a></li>
-        <li><a href="../../index.html#faq">FAQ</a></li>
-        <li><a href="https://forms.gle/Eprh64LG7AdSkBYr6" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
-      </ul>
-    </nav>
+  <div class="logo">
+    <a href="../../index.html">
+      <img src="../../img/coderdojo-logo.png" alt="CoderDojo Urasoe Logo" class="brand-logo">
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="../../index.html#about">CoderDojoとは</a></li>
+    <li><a href="../../index.html#join">参加するには</a></li>
+    <li><a href="../../urasoe-digital/">浦添市デジタル人材育成事業</a></li>
+    <li><a href="https://forms.gle/Eprh64LG7AdSkBYr6" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
+  </ul>
+  <button class="mobile-menu-btn" aria-label="Menu" id="mobileMenuBtn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 
     <main class="article-container fade-in-up visible">
       <nav class="breadcrumbs"><a href="../../index.html">Top</a><span>&gt;</span><a href="../index.html">News</a><span>&gt;</span>Webサイトをリニューアル！</nav>
@@ -86,8 +88,28 @@
       </div>
     </footer>
   </div>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+  
+<script>
+  (function () {
+    var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    var navLinks = document.querySelector('.nav-links');
+    if (mobileMenuBtn && navLinks) {
+      mobileMenuBtn.addEventListener('click', function () {
+        mobileMenuBtn.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenuBtn.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+    var year = document.getElementById('year');
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+  })();
   </script>
 </body>
 
